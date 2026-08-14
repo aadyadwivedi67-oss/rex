@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>REX — Birthday Holo Trainer Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1140;
+    --violet:#7c3aed;
+    --pink:#ff3d8a;
+    --gold:#ffd54a;
+    --cyan:#4dd8ff;
+    --cream:#fff8e7;
+    --card-w: 320px;
+    --card-h: 460px;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    height:100%;
+    background:
+      radial-gradient(circle at 20% 20%, #2c1b63 0%, transparent 45%),
+      radial-gradient(circle at 80% 80%, #2a1350 0%, transparent 50%),
+      var(--ink);
+    font-family:'Nunito', sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    perspective: 1200px;
+  }
+
+  .stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    padding: 30px 10px;
+  }
+
+  .hint{
+    color:#c9b8ff;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    opacity:.85;
+    animation: floaty 2.4s ease-in-out infinite;
+  }
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-4px);}
+  }
+
+  .scene{
+    width: var(--card-w);
+    height: var(--card-h);
+    position:relative;
+  }
+
+  .card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    cursor:pointer;
+  }
+  .card.flipped{ transform: rotateY(180deg); }
+
+  .face{
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    backface-visibility:hidden;
+    overflow:hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.05);
+  }
+
+  /* ---------- FRONT ---------- */
+  .front{
+    background:
+      linear-gradient(155deg, #fff 0%, var(--cream) 40%, #ffe9b8 100%);
+    border: 6px solid;
+    border-image: linear-gradient(135deg, var(--gold), var(--pink), var(--violet), var(--cyan), var(--gold)) 1;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .holo-shine{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    mix-blend-mode: color-dodge;
+    opacity:.55;
+    background: linear-gradient(115deg,
+      transparent 0%, #ff9ce4 10%, transparent 20%,
+      #9cffe0 35%, transparent 45%,
+      #ffe89c 55%, transparent 65%,
+      #9cc7ff 78%, transparent 90%);
+    background-size: 220% 220%;
+    transition: background-position .15s ease-out;
+  }
+  .sparkle-layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image: radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+    opacity:0;
+    mix-blend-mode: overlay;
+    transition: opacity .2s;
+  }
+  .scene:hover .sparkle-layer{ opacity:.5; }
+
+  .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 2px 6px 4px;
+  }
+  .mon-name{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--ink);
+    letter-spacing:.01em;
+  }
+  .hp{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--pink);
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .hp b{ font-size:18px; }
+  .type-badge{
+    width:22px;height:22px;border-radius:50%;
+    background: conic-gradient(from 200deg, var(--pink), var(--gold), var(--cyan), var(--violet), var(--pink));
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.7);
+  }
+
+  .art-window{
+    margin: 0 6px;
+    border-radius: 10px;
+    height: 168px;
+    position:relative;
+    background: linear-gradient(180deg, #cdb6ff 0%, #ffd7ef 55%, #ffe9b0 100%);
+    border: 3px solid #ffffffaa;
+    overflow:hidden;
+  }
+  .art-window .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle, #fff 1px, transparent 1.5px),
+      radial-gradient(circle, #fff 1px, transparent 1.5px);
+    background-size: 40px 40px, 26px 26px;
+    background-position: 0 0, 15px 20px;
+    opacity:.6;
+  }
+
+  .card-number-strip{
+    display:flex;
+    justify-content:space-between;
+    font-size:9px;
+    color:#8a7a5c;
+    font-weight:700;
+    padding: 4px 8px 0;
+    letter-spacing:.04em;
+  }
+
+  .name-plate{
+    text-align:center;
+    font-family:'Fredoka', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    color:#7a5a2e;
+    margin-top:2px;
+    letter-spacing:.03em;
+  }
+
+  .attacks{
+    margin: 6px 8px 0;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .attack{
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(122,90,46,.25);
+    border-radius:8px;
+    padding: 5px 8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+  }
+  .attack .a-name{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    color:var(--ink);
+  }
+  .attack .a-cost{
+    display:flex;
+    gap:2px;
+  }
+  .pip{
+    width:11px;height:11px;border-radius:50%;
+    background: conic-gradient(var(--pink), var(--gold), var(--cyan), var(--violet));
+    box-shadow: inset 0 0 0 1px #fff8;
+  }
+  .attack .a-dmg{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:var(--pink);
+  }
+
+  .flavor{
+    margin: 6px 10px 0;
+    font-size:9.5px;
+    line-height:1.35;
+    font-style:italic;
+    color:#5a4a30;
+    text-align:center;
+  }
+
+  .bottom-strip{
+    margin-top:auto;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding: 6px 6px 2px;
+    font-size:8.5px;
+    color:#5a4a30;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .bottom-strip .col{ text-align:center; }
+  .bottom-strip .lab{ opacity:.7; font-size:7.5px; display:block; }
+
+  .rarity-row{
+    text-align:center;
+    font-size:8px;
+    letter-spacing:.15em;
+    color:#a3893f;
+    font-weight:700;
+    padding-bottom:4px;
+  }
+
+  /* ---------- BACK ---------- */
+  .back{
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(circle at 30% 20%, #3a2470 0%, transparent 55%),
+      radial-gradient(circle at 75% 75%, #4b1d63 0%, transparent 60%),
+      linear-gradient(160deg, #1a1140, #2a1350 60%, #1a1140);
+    border: 6px solid;
+    border-image: linear-gradient(135deg, var(--gold), var(--pink), var(--violet), var(--cyan), var(--gold)) 1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:16px 22px;
+    text-align:center;
+    color:var(--cream);
+  }
+  .back .ring{
+    width:52px;height:52px;border-radius:50%;
+    background: conic-gradient(var(--pink), var(--gold), var(--cyan), var(--violet), var(--pink));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:8px;
+    box-shadow: 0 0 22px rgba(255,255,255,.35);
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg);} }
+  .back .ring .inner{
+    width:40px;height:40px;border-radius:50%;
+    background: var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;
+  }
+  .back h2{
+    font-family:'Fredoka', sans-serif;
+    margin: 0 0 4px;
+    font-size:17px;
+    background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .back p{
+    font-size:11px;
+    line-height:1.38;
+    color:#e9e1ff;
+    margin: 0 0 6px;
+  }
+  .back .sig{
+    font-size:9.5px;
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:.03em;
+    margin-top:2px;
+  }
+
+  .confetti{
+    position:fixed;
+    top:-10px;
+    pointer-events:none;
+    border-radius:2px;
+    opacity:.95;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, .holo-shine, .back .ring{ transition:none; animation:none; }
+  }
+
+  @media (max-width: 380px){
+    :root{ --card-w: 270px; --card-h: 400px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="scene" id="scene">
+    <div class="card" id="card">
+
+      <div class="face front">
+        <div class="top-row">
+          <span class="mon-name">REXMON</span>
+          <span class="hp">HP <b>100</b></span>
+          <span class="type-badge" title="Party Type"></span>
+        </div>
+
+        <div class="art-window">
+          <div class="stars"></div>
+          <svg viewBox="0 0 200 160" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="150" rx="75" ry="8" fill="#00000022"/>
+
+            <!-- shoulders / navy tee -->
+            <path d="M40 165 C40 120, 65 105, 100 105 C135 105, 160 120, 160 165 Z" fill="#22355c" stroke="#16223b" stroke-width="2.5"/>
+            <path d="M78 112 Q100 122 122 112 L122 128 Q100 136 78 128 Z" fill="#2c4270"/>
+
+            <!-- neck -->
+            <rect x="90" y="90" width="20" height="20" rx="6" fill="#d99a63"/>
+
+            <!-- head -->
+            <ellipse cx="100" cy="72" rx="34" ry="32" fill="#e3a86f"/>
+
+            <!-- ears w/ headphone cups -->
+            <circle cx="66" cy="72" r="13" fill="#1c1c22" stroke="#000" stroke-width="1.5"/>
+            <circle cx="66" cy="72" r="7" fill="#3a3a42"/>
+            <circle cx="134" cy="72" r="13" fill="#1c1c22" stroke="#000" stroke-width="1.5"/>
+            <circle cx="134" cy="72" r="7" fill="#3a3a42"/>
+            <!-- headphone band with camo-ish pattern -->
+            <path d="M64 62 Q100 30 136 62" stroke="#1c1c22" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M78 42 q5 -4 10 0" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M95 36 q5 -4 10 0" stroke="#eee" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M112 40 q5 -4 10 0" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <!-- cap -->
+            <path d="M66 50 Q100 16 134 50 Q134 42 100 40 Q66 42 66 50 Z" fill="#c9b48a" stroke="#8a7654" stroke-width="2"/>
+            <path d="M62 52 Q100 34 138 52 L138 46 Q100 28 62 46 Z" fill="#b7a179" stroke="#8a7654" stroke-width="2"/>
+            <path d="M126 47 Q145 47 150 55 Q140 58 124 54 Z" fill="#b7a179" stroke="#8a7654" stroke-width="1.5"/>
+            <circle cx="100" cy="30" r="4" fill="#ff6b3d"/>
+
+            <!-- mask covering nose/mouth -->
+            <path d="M72 78 Q100 108 128 78 L128 96 Q100 118 72 96 Z" fill="#26314a" stroke="#141b2b" stroke-width="2"/>
+            <path d="M78 84 h44 M76 90 h48 M78 96 h44" stroke="#3a4866" stroke-width="1.6" opacity=".7"/>
+
+            <!-- eyes above mask -->
+            <ellipse cx="86" cy="72" rx="5" ry="4" fill="#1a1140"/>
+            <ellipse cx="114" cy="72" rx="5" ry="4" fill="#1a1140"/>
+            <circle cx="87.5" cy="70.5" r="1.4" fill="#fff"/>
+            <circle cx="115.5" cy="70.5" r="1.4" fill="#fff"/>
+            <path d="M78 62 q8 -6 16 -1" stroke="#5a3a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M106 61 q8 -5 16 1" stroke="#5a3a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+            <!-- raised hand near cap brim, with bracelet -->
+            <path d="M150 100 Q168 88 160 70 Q157 62 148 66 Q152 80 138 92 Z" fill="#e3a86f" stroke="#c98a52" stroke-width="1.5"/>
+            <rect x="141" y="86" width="14" height="7" rx="3.5" fill="#ff8a3d" stroke="#c85f14" stroke-width="1.2"/>
+            <rect x="141" y="94" width="12" height="5" rx="2.5" fill="#ffb35c" opacity=".9"/>
+
+            <!-- little confetti sparkles around -->
+            <circle cx="34" cy="40" r="3" fill="#ff3d8a"/>
+            <rect x="160" y="30" width="6" height="6" fill="#4dd8ff" transform="rotate(20 163 33)"/>
+            <circle cx="170" cy="60" r="2.5" fill="#ffd54a"/>
+            <rect x="26" y="90" width="5" height="5" fill="#7c3aed" transform="rotate(-15 28 92)"/>
+          </svg>
+        </div>
+
+        <div class="card-number-strip">
+          <span></span>
+          <span>001/001 ★</span>
+        </div>
+        <div class="name-plate">REXMON — The Unbeatable Trainer</div>
+
+        <div class="attacks">
+          <div class="attack">
+            <span class="a-name">✦ Infinite Gaali Thrower</span>
+            <span class="a-cost"><span class="pip"></span><span class="pip"></span></span>
+            <span class="a-dmg">∞</span>
+          </div>
+          <div class="attack">
+            <span class="a-name">✦ Peak Knowledge Attack</span>
+            <span class="a-cost"><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+            <span class="a-dmg">99</span>
+          </div>
+        </div>
+
+        <div class="flavor">"Rarely seen without his headphones on. Known to show up fully geared for a battle that was actually just a birthday party."</div>
+
+        <div class="bottom-strip">
+          <div class="col">Weakness<span class="lab">Mondays ×2</span></div>
+          <div class="col">Resistance<span class="lab">Bad vibes −30</span></div>
+          <div class="col">Retreat<span class="lab">●●</span></div>
+        </div>
+        <div class="rarity-row">RAINBOW RARE · HAPPY BIRTHDAY EDITION</div>
+
+        <div class="holo-shine" id="holoShine"></div>
+        <div class="sparkle-layer"></div>
+      </div>
+
+      <div class="face back">
+        <div class="ring"><div class="inner">🎂</div></div>
+        <h2>Happy Birthday, Rex!</h2>
+        <p style="font-style:italic; margin-bottom:6px;">🎵 A Very Unofficial Birthday Anthem 🎵</p>
+        <p>
+          Happy birthday to you,<br>
+          you're now thirty, not new,<br>
+          you still count your protein<br>
+          like it's a full-time crew.
+        </p>
+        <p>
+          You call gym your therapy,<br>
+          your cheat day is tehri,<br>
+          happy birthday big brother,<br>
+          please stop lifting the sofa.
+        </p>
+        <p>
+          Thirty looks good on you,<br>
+          (mostly the biceps too),<br>
+          may your knees stay unbroken<br>
+          and your protein shakes brew.
+        </p>
+        <div class="sig">— With love (and mild fear of your gains), from your whole party</div>
+      </div>
+
+    </div>
+  </div>
+  <div class="hint">tap the card to flip · move your mouse over it for the holo shine</div>
+</div>
+
+<script>
+  const card = document.getElementById('card');
+  const scene = document.getElementById('scene');
+  const holo = document.getElementById('holoShine');
+
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+  });
+
+  scene.addEventListener('mousemove', (e) => {
+    const rect = scene.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const rotY = (x - 0.5) * 22;
+    const rotX = (0.5 - y) * 22;
+    card.style.transform = card.classList.contains('flipped')
+      ? `rotateY(${180 + rotY}deg) rotateX(${rotX}deg)`
+      : `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+
+    holo.style.backgroundPosition = `${x * 120}% ${y * 120}%`;
+  });
+
+  scene.addEventListener('mouseleave', () => {
+    card.style.transform = card.classList.contains('flipped') ? 'rotateY(180deg)' : 'rotateY(0deg)';
+  });
+
+  // gentle confetti burst on load
+  function burstConfetti(n = 60){
+    const colors = ['#ff3d8a','#ffd54a','#4dd8ff','#7c3aed','#ffffff'];
+    for(let i=0;i<n;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      const size = 6 + Math.random()*6;
+      el.style.width = size + 'px';
+      el.style.height = (size*0.4) + 'px';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(el);
+
+      const duration = 2600 + Math.random()*1800;
+      const drift = (Math.random()-0.5) * 200;
+
+      el.animate([
+        { transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${drift}px, 100vh) rotate(${360 + Math.random()*360}deg)`, opacity: .9 }
+      ], { duration, easing: 'ease-in', fill: 'forwards' });
+
+      setTimeout(() => el.remove(), duration + 100);
+    }
+  }
+
+  window.addEventListener('load', () => burstConfetti(70));
+  card.addEventListener('click', () => burstConfetti(35));
+</script>
+
+</body>
+</html>
